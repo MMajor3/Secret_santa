@@ -3,75 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Prywatne losowanie prezentów Secret Santa.">
-  <title>Secret Santa — losowanie prezentów</title>
+  <meta name="theme-color" content="#171715">
+  <meta name="description" content="Spuluno Święta — osiedlowe losowanie prezentów.">
+  <title>Spuluno Święta — losowanie na rejonie</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
   <main class="shell">
     <header class="top">
-      <div class="brand"><span class="brand-icon">🎁</span><span>SECRET SANTA</span></div>
-      <div class="pill"><i></i> 6 UCZESTNIKÓW</div>
+      <div class="brand"><span class="brand-mark">S.</span><span>SPULUNO ŚWIĘTA</span></div>
+      <div class="top-tag">EDYCJA SPECJALNA / BLOK 2026</div>
     </header>
 
     <section id="organizer">
       <section class="hero">
-        <div class="eyebrow">✦ ŚWIĄTECZNA TRADYCJA</div>
-        <h1>Podaruj komuś<br><em>uśmiech.</em></h1>
-        <p class="sub">Dodaj sześć osób, a aplikacja przygotuje prywatne losowanie. Każdy otrzyma własny link i pozna tylko osobę, którą ma obdarować.</p>
+        <div class="eyebrow"><span></span> WIGILIA NA REJONIE <span></span></div>
+        <div class="scene" aria-hidden="true">
+          <div class="moon"></div>
+          <div class="antenna"></div>
+          <div class="building">
+            <div class="balcony b1"></div><div class="balcony b2"></div><div class="balcony b3"></div>
+            <div class="win w1"></div><div class="win w2"></div><div class="win w3"></div><div class="win w4"></div>
+            <div class="win w5"></div><div class="win w6"></div><div class="win w7"></div><div class="win w8"></div>
+            <div class="entry"></div><div class="graffiti">WESOŁYCH?</div>
+          </div>
+          <div class="bin"></div><div class="tree">♠</div>
+          <div class="snowline"></div>
+        </div>
+        <h1>SPULUNO<br><em>ŚWIĘTA.</em></h1>
+        <p class="sub">Święta przyszły na osiedle. Zrób losowanie, kup komuś prezent i nie zachowuj się jak konfident — nie zdradzaj, kogo masz.</p>
+        <div class="stamp">ZERO LITOŚCI.<br>100% PREZENTÓW.</div>
       </section>
+
       <form class="panel" id="draw-form">
         <div class="panel-heading">
-          <div><h2>Uczestnicy</h2><p>Wpisz imię i nazwisko każdej osoby</p></div>
-          <div class="count">👥 6/6</div>
+          <div><div class="section-kicker">LISTA OBECNOŚCI</div><h2>Kto bierze udział?</h2><p>Wpisz ekipę. Bez wpisywania fikcyjnych postaci.</p></div>
+          <div class="count" id="people-count">0 / 30</div>
         </div>
         <div class="fields" id="fields"></div>
+        <div class="add-row">
+          <button class="add-person" id="add-person" type="button">+ DORZUĆ OSOBĘ</button>
+          <span class="limit-note">MIN. 2 / MAX. 30</span>
+        </div>
         <div id="error" class="error" hidden></div>
-        <button class="primary" type="submit">✦ Losuj prezenty</button>
-        <p class="fine">🔒 Nikt nie wylosuje siebie, a każda osoba będzie wylosowana dokładnie raz.</p>
+        <button class="primary" type="submit"><span>ODPAL TO LOSOWANIE</span><b>→</b></button>
+        <p class="fine">Nikt nie losuje siebie. Każdy ma jedną osobę. Kombinowanie zostaw na święta u teściowej.</p>
       </form>
     </section>
 
     <section id="results" hidden>
       <section class="hero compact">
-        <div class="eyebrow">✓ LOSOWANIE GOTOWE</div>
-        <h1>Linki są<br><em>gotowe!</em></h1>
-        <p class="sub">Wyślij każdej osobie jej indywidualny link. Nie wysyłaj tej samej osobie linków innych uczestników.</p>
+        <div class="eyebrow"><span></span> ROBOTA ZROBIONA <span></span></div>
+        <h1>NO I<br><em>PIĘKNIE.</em></h1>
+        <p class="sub">Losy rozdane. Skopiuj link każdej osobie i wyślij jej na priv. Nie rób grupowego przecieku, geniuszu.</p>
       </section>
       <section class="panel">
         <div class="panel-heading">
-          <div><h2>Prywatne linki</h2><p>Każdy link pokazuje tylko jedno przypisanie</p></div>
-          <div class="count">🔗 6</div>
+          <div><div class="section-kicker">TAJNE PRZYDZIAŁY</div><h2>Linki dla ekipy</h2><p>Każdy link jest osobny. Pilnuj, komu go wysyłasz.</p></div>
+          <div class="count" id="link-count">0 LINKÓW</div>
         </div>
         <div class="link-list" id="link-list"></div>
-        <button class="secondary" id="new-draw" type="button">↶ Nowe losowanie</button>
-        <p class="fine">🔒 Wyniki są zaszyfrowane w linkach. Zachowaj tę listę — aplikacja nie przechowuje kopii losowania.</p>
+        <button class="secondary" id="new-draw" type="button">← NOWE LOSOWANIE</button>
+        <p class="fine">Linki są jedyną kopią wyników. Zapisz je, zanim zamkniesz stronę.</p>
       </section>
     </section>
 
     <section id="recipient" hidden>
       <section class="hero reveal">
-        <div class="eyebrow">✦ TAJNE LOSOWANIE</div>
-        <h1>Twoja świąteczna<br><em>misja.</em></h1>
-        <p class="sub">Oto osoba, dla której przygotujesz prezent. Nie zdradzaj nikomu wyniku!</p>
+        <div class="eyebrow"><span></span> TAJNA INFORMACJA <span></span></div>
+        <div class="big-gift">🎁</div>
+        <h1>MASZ<br><em>PRZYDZIAŁ.</em></h1>
+        <p class="sub">Nie pytaj dlaczego. Tak wypadło. Teraz ogarnij prezent i trzymaj język za zębami.</p>
         <div class="result">
-          <div class="result-label">KUPUJESZ PREZENT DLA</div>
+          <div class="result-label">PREZENT KUPUJESZ DLA:</div>
           <div class="recipient-name" id="recipient-name"></div>
-          <div class="secret-note">🔐 Zachowaj to w tajemnicy 🤫</div>
+          <div class="secret-note">NIE WYDAJ GO. WIEMY, GDZIE MIESZKASZ. (ŻART… chyba.)</div>
         </div>
       </section>
     </section>
 
     <section id="invalid" hidden>
       <section class="hero reveal">
-        <div class="eyebrow">SECRET SANTA</div>
-        <h1>Link jest<br><em>nieprawidłowy.</em></h1>
-        <p class="sub">Poproś organizatora o ponowne wysłanie Twojego indywidualnego linku.</p>
+        <div class="eyebrow"><span></span> BŁĄD SYSTEMU <span></span></div>
+        <h1>LINK<br><em>LEŻY.</em></h1>
+        <p class="sub">Link jest uszkodzony albo nie ten. Napisz do organizatora, zamiast klikać w ciemno jak wujek w podejrzane SMS-y.</p>
       </section>
     </section>
 
-    <footer>SECRET SANTA <span>•</span> Radość dawania</footer>
+    <footer><span>SPULUNO ŚWIĘTA</span> / OSIEDLOWY KOMITET DO SPRAW PREZENTÓW / 2026</footer>
   </main>
   <script src="app.js"></script>
 </body>
