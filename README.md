@@ -1,36 +1,19 @@
-# Secret Santa — GitHub Pages (0 zł) 🎁
+# Spuluno Święta
 
-Statyczna aplikacja do losowania prezentów dla dokładnie 6 osób. Nie wymaga serwera, bazy danych, kont w dodatkowych usługach ani kluczy API.
+Darmowa, statyczna aplikacja do losowania prezentów dla 2–30 osób na GitHub Pages.
 
-## Publikacja na GitHub Pages
+## Publikacja / aktualizacja
+1. Wgraj `index.html`, `style.css`, `app.js` i `README.md` do głównego katalogu repozytorium.
+2. Jeśli repozytorium już istnieje, wybierz zastąpienie starych plików.
+3. Kliknij **Commit changes**.
+4. GitHub Pages zaktualizuje stronę automatycznie.
 
-1. Utwórz repozytorium na https://github.com/new (może być publiczne).
-2. Wgraj do repozytorium pliki `index.html`, `style.css`, `app.js` oraz ten README.
-3. Wejdź w repozytorium: **Settings → Pages**.
-4. W sekcji **Build and deployment** wybierz **Deploy from a branch**.
-5. Wybierz branch `main` oraz folder `/ (root)`, następnie kliknij **Save**.
-6. Po chwili GitHub pokaże adres strony, np. `https://twoj-login.github.io/secret-santa/`.
+## Losowanie
+- Od 2 do 30 uczestników.
+- Można dodawać i usuwać osoby.
+- Imiona/nazwiska muszą być unikatowe.
+- Nikt nie losuje siebie, każda osoba jest celem dokładnie raz.
+- Każdy dostaje osobny link.
 
-Możesz też wrzucić pliki przez **Add file → Upload files** bez używania terminala.
-
-## Jak używać
-
-1. Otwórz opublikowaną stronę przez HTTPS.
-2. Wpisz 6 różnych imion i nazwisk.
-3. Kliknij „Losuj prezenty”.
-4. Skopiuj sześć indywidualnych linków i wyślij każdemu wyłącznie jego link.
-5. Odbiorca otwiera link i widzi osobę, której kupuje prezent.
-
-## Jak działa prywatność
-
-- Losowanie używa kryptograficznego generatora losowego przeglądarki.
-- Tworzy permutację bez punktów stałych: nikt nie losuje siebie, a każda osoba jest celem dokładnie raz.
-- Każdy link ma osobny klucz AES-256-GCM i zaszyfrowane imię/nazwisko odbiorcy.
-- Dane losowania znajdują się w fragmencie adresu URL (`#...`), który nie jest wysyłany w zwykłym żądaniu HTTP do hostingu.
-- Nie ma serwera ani bazy danych. Aplikacja nie zapisuje wyników i nie potrafi odzyskać zgubionych linków.
-
-**Uwaga:** link jest sekretnym dostępem do wyniku. Każdy, kto go otrzyma, może zobaczyć przypisanie. Wysyłaj linki prywatnie i zachowaj kopię wszystkich sześciu. Samo szyfrowanie nie chroni przed osobą, której świadomie przekażesz link.
-
-## Lokalny podgląd
-
-Otwórz `index.html` w przeglądarce do podglądu wyglądu, ale szyfrowanie i generowanie linków wymagają bezpiecznego kontekstu HTTPS (GitHub Pages) albo lokalnego serwera deweloperskiego.
+## Prywatność
+Każdy wynik jest osobno szyfrowany AES-256-GCM. Dane i klucz są w fragmencie URL po znaku `#`, który nie jest wysyłany w standardowym żądaniu HTTP do hostingu. Aplikacja nie ma backendu ani bazy danych. Link jest sekretnym dostępem do wyniku — wysyłaj go prywatnie i zachowaj wszystkie linki. Wymagane HTTPS (GitHub Pages).
