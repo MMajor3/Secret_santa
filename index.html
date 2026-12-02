@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Prywatne losowanie prezentów Secret Santa.">
+  <title>Secret Santa — losowanie prezentów</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="brand-icon">🎁</span><span>SECRET SANTA</span></div>
+      <div class="pill"><i></i> 6 UCZESTNIKÓW</div>
+    </header>
+
+    <section id="organizer">
+      <section class="hero">
+        <div class="eyebrow">✦ ŚWIĄTECZNA TRADYCJA</div>
+        <h1>Podaruj komuś<br><em>uśmiech.</em></h1>
+        <p class="sub">Dodaj sześć osób, a aplikacja przygotuje prywatne losowanie. Każdy otrzyma własny link i pozna tylko osobę, którą ma obdarować.</p>
+      </section>
+      <form class="panel" id="draw-form">
+        <div class="panel-heading">
+          <div><h2>Uczestnicy</h2><p>Wpisz imię i nazwisko każdej osoby</p></div>
+          <div class="count">👥 6/6</div>
+        </div>
+        <div class="fields" id="fields"></div>
+        <div id="error" class="error" hidden></div>
+        <button class="primary" type="submit">✦ Losuj prezenty</button>
+        <p class="fine">🔒 Nikt nie wylosuje siebie, a każda osoba będzie wylosowana dokładnie raz.</p>
+      </form>
+    </section>
+
+    <section id="results" hidden>
+      <section class="hero compact">
+        <div class="eyebrow">✓ LOSOWANIE GOTOWE</div>
+        <h1>Linki są<br><em>gotowe!</em></h1>
+        <p class="sub">Wyślij każdej osobie jej indywidualny link. Nie wysyłaj tej samej osobie linków innych uczestników.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-heading">
+          <div><h2>Prywatne linki</h2><p>Każdy link pokazuje tylko jedno przypisanie</p></div>
+          <div class="count">🔗 6</div>
+        </div>
+        <div class="link-list" id="link-list"></div>
+        <button class="secondary" id="new-draw" type="button">↶ Nowe losowanie</button>
+        <p class="fine">🔒 Wyniki są zaszyfrowane w linkach. Zachowaj tę listę — aplikacja nie przechowuje kopii losowania.</p>
+      </section>
+    </section>
+
+    <section id="recipient" hidden>
+      <section class="hero reveal">
+        <div class="eyebrow">✦ TAJNE LOSOWANIE</div>
+        <h1>Twoja świąteczna<br><em>misja.</em></h1>
+        <p class="sub">Oto osoba, dla której przygotujesz prezent. Nie zdradzaj nikomu wyniku!</p>
+        <div class="result">
+          <div class="result-label">KUPUJESZ PREZENT DLA</div>
+          <div class="recipient-name" id="recipient-name"></div>
+          <div class="secret-note">🔐 Zachowaj to w tajemnicy 🤫</div>
+        </div>
+      </section>
+    </section>
+
+    <section id="invalid" hidden>
+      <section class="hero reveal">
+        <div class="eyebrow">SECRET SANTA</div>
+        <h1>Link jest<br><em>nieprawidłowy.</em></h1>
+        <p class="sub">Poproś organizatora o ponowne wysłanie Twojego indywidualnego linku.</p>
+      </section>
+    </section>
+
+    <footer>SECRET SANTA <span>•</span> Radość dawania</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
